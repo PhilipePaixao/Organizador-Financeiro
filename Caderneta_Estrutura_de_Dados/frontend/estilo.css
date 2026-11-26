@@ -1,0 +1,468 @@
+:root {
+    --papel: #F3EBDD;
+    --folha: #FBF6EC;
+    --tinta: #1D2433;
+    --vermelho: #B63A26;
+    --verde: #2F6B4F;
+    --cinza: #5B5547;
+    --bege: #E8DCC6;
+    --amarelo: #F2C94C;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: 'IBM Plex Sans', sans-serif;
+}
+
+h1,
+h2,
+.titulo {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    margin: 0;
+}
+
+p {
+    margin: 0;
+}
+
+.mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+.rotulo {
+    font: 500 11px/1.2 'IBM Plex Mono', monospace;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--cinza);
+}
+
+.vermelho {
+    color: var(--vermelho);
+}
+
+.verde {
+    color: var(--verde);
+}
+
+.vazio {
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+.erro {
+    color: var(--vermelho);
+    min-height: 1.2em;
+}
+
+/* estrutura geral da página */
+.pagina {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.pagina.grande {
+    gap: 64px;
+}
+
+.topo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--tinta);
+    text-decoration: none;
+}
+
+.logo .titulo {
+    font-size: 26px;
+}
+
+.rodape {
+    border-top: 1.5px solid var(--tinta);
+    padding-top: 20px;
+    font-size: 14px;
+    color: #3A3629;
+}
+
+/* cartão, botões, campos */
+.card {
+    background: var(--folha);
+    border: 1.5px solid var(--tinta);
+    border-radius: 6px;
+    box-shadow: 4px 4px 0 var(--tinta);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.card h2 {
+    font-size: 22px;
+}
+
+.card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.btn,
+.btn-claro {
+    font: 600 15px 'IBM Plex Sans', sans-serif;
+    border: 1.5px solid var(--tinta);
+    border-radius: 4px;
+    padding: 0 20px;
+    min-height: 44px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.btn {
+    background: var(--tinta);
+    color: var(--papel);
+}
+
+.btn:hover {
+    background: #34405E;
+}
+
+.btn-claro {
+    background: transparent;
+    color: var(--tinta);
+}
+
+.btn-claro:hover {
+    background: var(--bege);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+input {
+    font: 400 15px 'IBM Plex Sans', sans-serif;
+    color: var(--tinta);
+    background: #fff;
+    border: 1.5px solid var(--tinta);
+    border-radius: 4px;
+    padding: 0 10px;
+    min-height: 44px;
+    width: 100%;
+}
+
+.form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 130px;
+}
+
+.campo.largo {
+    flex: 2 1 180px;
+}
+
+.carimbo {
+    display: inline-block;
+    border: 2px solid var(--vermelho);
+    color: var(--vermelho);
+    font: 600 12px 'IBM Plex Mono', monospace;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 5px 9px;
+    border-radius: 3px;
+    transform: rotate(-4deg);
+    background: var(--folha);
+}
+
+.no {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    background: var(--folha);
+    border: 1.5px solid var(--tinta);
+    border-radius: 4px;
+    padding: 10px 14px;
+    min-height: 48px;
+}
+
+.no .grande {
+    flex: 1;
+    font-weight: 500;
+}
+
+.no .data {
+    font-size: 13px;
+    color: var(--cinza);
+    width: 44px;
+}
+
+.no .valor {
+    min-width: 100px;
+    text-align: right;
+    font-weight: 500;
+}
+
+.etiqueta {
+    background: var(--bege);
+    padding: 4px 7px;
+    border-radius: 3px;
+}
+
+.seta {
+    margin-left: 26px;
+    font: 400 16px/18px 'IBM Plex Mono', monospace;
+}
+
+.topo-pilha {
+    background: var(--amarelo);
+    box-shadow: 3px 3px 0 var(--tinta);
+}
+
+/* tela inicial */
+.hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 56px;
+    align-items: center;
+}
+
+.hero-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.hero h1 {
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.55;
+    max-width: 480px;
+    color: #3A3629;
+}
+
+.linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
+.exemplo {
+    position: relative;
+    padding: 20px 0;
+}
+
+.exemplo .card {
+    transform: rotate(-1.5deg);
+    padding: 26px;
+    gap: 0;
+}
+
+.exemplo .carimbo {
+    position: absolute;
+    top: -4px;
+    right: -8px;
+    font-size: 13px;
+}
+
+.estruturas {
+    border-top: 1.5px solid var(--tinta);
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.estruturas .lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 28px;
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.item h2 {
+    font-size: 21px;
+}
+
+.item p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #3A3629;
+}
+
+.item .num {
+    color: var(--vermelho);
+    font-weight: 600;
+}
+
+/* painel */
+.resumo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    border-bottom: 4px double var(--tinta);
+    padding-bottom: 20px;
+}
+
+.resumo>div {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.resumo .numero {
+    font-size: 38px;
+    font-weight: 500;
+}
+
+.colunas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+}
+
+.coluna-esq {
+    flex: 1.5 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.coluna-dir {
+    flex: 1 1 340px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.tipos {
+    display: flex;
+    gap: 8px;
+}
+
+.linha-ponto {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.pontos {
+    flex: 1;
+    border-bottom: 2px dotted #B9AD94;
+}
+
+.conta-urgente {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.conta-urgente .nome {
+    font: 700 34px 'Fraunces', Georgia, serif;
+}
+
+.conta-urgente .direita {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.conta-urgente .numerao {
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.pequeno {
+    font-size: 13px;
+    color: var(--cinza);
+}
+
+.outra-conta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    border-top: 1px solid var(--bege);
+    padding-top: 8px;
+}
+
+.linha-barra {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.linha-barra .nome {
+    width: 84px;
+    font-size: 13px;
+}
+
+.linha-barra .fundo {
+    flex: 1;
+    height: 14px;
+    background: var(--bege);
+    border-radius: 2px;
+}
+
+.linha-barra .barra {
+    height: 100%;
+    background: var(--tinta);
+    border-radius: 2px;
+}
+
+.linha-barra .barra.primeira {
+    background: var(--vermelho);
+}
+
+.linha-barra .valor {
+    width: 76px;
+    text-align: right;
+    font-size: 13px;
+}

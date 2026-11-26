@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Caderneta - Painel</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+    <div class="pagina">
+
+        <!-- topo: logo (volta pra inicial) e botão de desfazer -->
+        <header class="topo">
+            <a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true">
+                    <rect x="3" y="3" width="22" height="22" rx="3" fill="none" stroke="#1D2433" stroke-width="2">
+                    </rect>
+                    <path d="M8 10h12M8 14h12M8 18h7" stroke="#B63A26" stroke-width="2"></path>
+                </svg><span class="titulo">Caderneta</span></a>
+            <span class="rotulo" id="mes"></span>
+            <button class="btn-claro" id="btn-desfazer">Desfazer última ação</button>
+        </header>
+
+        <p class="erro" id="erro"></p>
+
+        <!-- resumo: entradas, saídas e saldo -->
+        <section class="resumo">
+            <div><span class="rotulo">Entradas</span><span class="mono numero verde" id="entradas"></span></div>
+            <div><span class="rotulo">Saídas</span><span class="mono numero vermelho" id="saidas"></span></div>
+            <div><span class="rotulo">Saldo</span><span class="mono numero" id="saldo"></span></div>
+        </section>
+
+        <div class="colunas">
+
+            <!-- coluna da esquerda: lançamentos -->
+            <div class="coluna-esq">
+                <section class="card">
+                    <h2>Novo lançamento</h2>
+                    <div class="form">
+                        <div class="campo"><span class="rotulo">Tipo</span>
+                            <div class="tipos">
+                                <button class="btn" id="btn-despesa">Gasto</button>
+                                <button class="btn-claro" id="btn-receita">Ganho</button>
+                            </div>
+                        </div>
+                        <div class="campo largo"><label class="rotulo" for="descricao">Descrição</label><input
+                                id="descricao" type="text" placeholder="Ex.: Mercado"></div>
+                        <div class="campo"><label class="rotulo" for="valor">Valor (R$)</label><input id="valor"
+                                type="text" placeholder="0,00"></div>
+                        <div class="campo"><label class="rotulo" for="categoria">Categoria</label><input id="categoria"
+                                type="text" placeholder="Alimentação"></div>
+                        <div class="campo"><label class="rotulo" for="data">Data</label><input id="data" type="date">
+                        </div>
+                        <button class="btn" id="btn-lancar">Lançar</button>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-topo">
+                        <h2>Histórico</h2>
+                    </div>
+                            <div id="historico"></div>
+                </section>
+
+                <section class="card">
+                    <div class="card-topo">
+                        <h2>Gastos por categoria</h2>
+                    </div>
+                            <div id="categorias"></div>
+                </section>
+            </div>
+
+            <!-- coluna da direita: contas, ranking e pilha -->
+            <div class="coluna-dir">
+                <section class="card">
+                    <div class="card-topo">
+                        <h2>Próximas a vencer</h2><span class="rotulo">Por vencimento</span>
+                    </div>
+                    <div id="urgente"></div>
+                    <button class="btn" id="btn-pagar">Pagar agora</button>
+                    <div id="outras"></div>
+                    <div class="form">
+                        <div class="campo largo"><label class="rotulo" for="conta-descricao">Nova conta</label><input
+                                id="conta-descricao" type="text" placeholder="Ex.: Aluguel"></div>
+                        <div class="campo"><label class="rotulo" for="conta-valor">Valor (R$)</label><input
+                                id="conta-valor" type="text" placeholder="0,00"></div>
+                        <div class="campo"><label class="rotulo" for="conta-vencimento">Vence em</label><input
+                                id="conta-vencimento" type="date"></div>
+                        <button class="btn-claro" id="btn-agendar">Agendar</button>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-topo">
+                        <h2>Maiores gastos</h2>
+                    </div>
+                            <div id="maiores"></div>
+                </section>
+
+                <section class="card">
+                    <div class="card-topo">
+                        <h2>Últimas ações</h2>
+                    </div>
+                            <div id="pilha"></div>
+                </section>
+            </div>
+        </div>
+
+        <footer class="rodape"><strong>Marian Lopes e Philipe Lima</strong> - Estrutura de dados</footer>
+    </div>
+
+    <script src="painel.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Caderneta</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+    <div class="pagina grande">
+
+        <!-- topo: só a logo -->
+        <header class="topo">
+            <span class="logo"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true">
+                    <rect x="3" y="3" width="22" height="22" rx="3" fill="none" stroke="#1D2433" stroke-width="2">
+                    </rect>
+                    <path d="M8 10h12M8 14h12M8 18h7" stroke="#B63A26" stroke-width="2"></path>
+                </svg><span class="titulo">Caderneta</span></span>
+        </header>
+
+        <!-- apresentação: texto de um lado e um exemplo de lista do outro -->
+        <section class="hero">
+            <div class="hero-texto">
+                <span class="rotulo">Organizador financeiro</span>
+                <h1>Caderneta financeira</h1>
+                <p>Registre o que entra e o que sai, agende contas e deixe a mais urgente sempre no topo. Errou? Um
+                    toque desfaz.</p>
+                <div class="linha">
+                    <a class="btn" href="painel.html">Abrir minha caderneta &rarr;</a>
+                </div>
+            </div>
+
+            <div class="exemplo">
+                <div class="card">
+                    <div class="card-topo"><span class="rotulo">Início</span><span class="rotulo">Novembro / 2026</span>
+                    </div>
+                    <div class="seta">&darr;</div>
+                    <div class="no"><span class="mono data">20/11</span><span class="grande">Conta: Internet</span><span
+                            class="mono vermelho valor">&minus;R$ 100,00</span></div>
+                    <div class="seta">&darr;</div>
+                    <div class="no"><span class="mono data">16/11</span><span class="grande">Cinema</span><span
+                            class="mono vermelho valor">&minus;R$ 80,00</span></div>
+                    <div class="seta">&darr;</div>
+                    <div class="no"><span class="mono data">12/11</span><span class="grande">Mercado</span><span
+                            class="mono vermelho valor">&minus;R$ 240,00</span></div>
+                    <span class="rotulo" style="margin-top: 12px">&hellip; próximo: nulo</span>
+                </div>
+                <span class="carimbo">Luz vence em 5 dias</span>
+            </div>
+        </section>
+
+        <!-- Estruturas obrigatórias do projeto -->
+        <section class="estruturas">
+            <span class="rotulo">Estruturas de dados utilizadas</span>
+            <div class="lista">
+                <div class="item"><span class="mono num">01</span>
+                    <h2>Dicionário</h2>
+                    <p>Guarda os lançamentos e as contas por identificador. Também permite somar despesas por categoria.</p>
+                </div>
+                <div class="item"><span class="mono num">02</span>
+                    <h2>Pilha</h2>
+                    <p>Guarda o histórico de ações para desfazer sempre a mais recente (LIFO).</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="rodape"><strong>Marian Lopes e Philipe Lima</strong> - Estrutura de dados</footer>
+    </div>
+</body>
+
+</html>
